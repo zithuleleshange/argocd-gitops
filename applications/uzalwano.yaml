@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: uzalwano
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/zithuleleshange/argocd-gitops.git
+    targetRevision: main
+    path: apps/uzalwano
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: uzalwano
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
