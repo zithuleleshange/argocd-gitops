@@ -32,6 +32,8 @@ spec:
                 secretKeyRef:
                   name: uzalwano-db
                   key: password
+            - name: QUARKUS_KAFKA_STREAMS_HEALTH_ENABLED
+              value: "false"
           livenessProbe:
             httpGet:
               path: /q/health/live
