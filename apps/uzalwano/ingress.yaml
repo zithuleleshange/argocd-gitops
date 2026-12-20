@@ -3,7 +3,7 @@ kind: Ingress
 metadata:
   name: uzalwano-ingress
   annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-freedns-prod
+    cert-manager.io/issuer: uzalwano-letsencrypt
     traefik.ingress.kubernetes.io/router.middlewares: uzalwano-strip-prefix@kubernetescrd
 spec:
   tls:
