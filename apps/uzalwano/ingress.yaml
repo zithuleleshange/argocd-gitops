@@ -3,14 +3,13 @@ kind: Ingress
 metadata:
   name: uzalwano-ingress
   annotations:
-    nginx.ingress.kubernetes.io/use-regex: "true"
-    nginx.ingress.kubernetes.io/rewrite-target: /$2
+    traefik.ingress.kubernetes.io/router.middlewares: uzalwano-strip-prefix@kubernetescrd
 spec:
   rules:
     - http:
         paths:
-          - path: /uzalwano-service(/|$)(.*)
-            pathType: ImplementationSpecific
+          - path: /uzalwano-service
+            pathType: Prefix
             backend:
               service:
                 name: uzalwano
