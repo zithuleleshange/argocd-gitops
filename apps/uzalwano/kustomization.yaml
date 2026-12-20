@@ -4,7 +4,6 @@ namespace: uzalwano
 resources:
   - configmap.yaml
   - deployment.yaml
-  - issuer.yaml
   - ingress.yaml
   - middleware.yaml
   - postgres.yaml
