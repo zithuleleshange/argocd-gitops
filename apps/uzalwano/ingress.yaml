@@ -3,10 +3,16 @@ kind: Ingress
 metadata:
   name: uzalwano-ingress
   annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-freedns-prod
     traefik.ingress.kubernetes.io/router.middlewares: uzalwano-strip-prefix@kubernetescrd
 spec:
+  tls:
+    - hosts:
+        - uzalwano-dev.zee-is.com
+      secretName: uzalwano-dev-tls
   rules:
-    - http:
+    - host: uzalwano-dev.zee-is.com
+      http:
         paths:
           - path: /uzalwano-service
             pathType: Prefix
