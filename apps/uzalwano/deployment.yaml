@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: uzalwano
-          image: docker.io/zeeshange/uzalwano-service:1.0.0
+          image: docker.io/zeeshange/uzalwano-service:1.0.1
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
@@ -32,8 +32,6 @@ spec:
                 secretKeyRef:
                   name: uzalwano-db
                   key: password
-            - name: QUARKUS_KAFKA_STREAMS_HEALTH_ENABLED
-              value: "false"
           livenessProbe:
             httpGet:
               path: /q/health/live

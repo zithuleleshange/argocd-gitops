@@ -18,5 +18,5 @@ kubectl apply -f applications/uzalwano.yaml
 
 The secret is intentionally not stored in Git. Argo CD creates the namespace
 as well if it does not already exist. The app deployment expects the image
-`docker.io/zeeshange/uzalwano-service:1.0.0`; build and publish that image
+`docker.io/zeeshange/uzalwano-service:1.0.1`; build and publish that image
 separately and update `apps/uzalwano/deployment.yaml` when deploying a new tag.
