@@ -4,3 +4,5 @@ metadata:
   name: uzalwano-config
 data:
   QUARKUS_DATASOURCE_JDBC_URL: jdbc:postgresql://postgres:5432/uzalwano
+  KEYCLOAK_AUTH_SERVER_URL: https://keycloak.zee-is.com/realms/uzalwano
+  KEYCLOAK_CLIENT_ID: uzalwano
