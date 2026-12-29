@@ -32,6 +32,12 @@ spec:
                 secretKeyRef:
                   name: uzalwano-db
                   key: password
+          startupProbe:
+            httpGet:
+              path: /q/health/started
+              port: 8080
+            periodSeconds: 5
+            failureThreshold: 24
           livenessProbe:
             httpGet:
               path: /q/health/live
